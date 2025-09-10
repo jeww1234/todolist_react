@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+    margin: 0;
+}
+.main{
+    width: 100vw; height: 100vh;
+    position: relative;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.back-box{
+    background: url(/public/back.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.content{
+    z-index: 10;
+    position: relative;
+}
+
+.main-container{    
+    border: 0.5px solid orange;
+    background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.tab{
+    cursor: pointer;
+}
