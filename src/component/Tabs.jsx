@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 const Tabs = ({ setFilterMode }) => {
-  const [active, setActive] = useState(null);
+  const [active, setActive] = useState("All");
 
   const checkMode = (mode) => {    
     setFilterMode(mode);
