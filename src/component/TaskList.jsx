@@ -15,11 +15,11 @@ const TaskList = ({ taskList, toggleComplete, deleteTask}) => {
           </span>
           <div className="flex items-center">
             <button className="max-w-[30px] m-[0.1vw] cursor-pointer flex" onClick={() => toggleComplete(task)}>
-              <img className={`${task.isComplete ? "hidden" : ""} max-w-[15px]`} src="/public/check.png" alt="" />
-              <img className={`${task.isComplete ? "" : "hidden"} max-w-[15px]`} src="/public/turn.png" alt="" />
+              <img className={`${task.isComplete ? "hidden" : ""} max-w-[15px]`} src="/check.png" alt="" />
+              <img className={`${task.isComplete ? "" : "hidden"} max-w-[15px]`} src="/turn.png" alt="" />
             </button>
             <button className="max-w-[30px] m-[0.1vw] cursor-pointer flex" onClick={() => deleteTask(task)}>
-              <img className={`max-w-[15px]`} src="/public/휴지통.png" alt="" />
+              <img className={`max-w-[15px]`} src="/휴지통.png" alt="" />
             </button>
           </div>
         </div>
