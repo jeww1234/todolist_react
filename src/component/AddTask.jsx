@@ -65,23 +65,25 @@ const AddTask = () => {
       <h1 className="m-[0px] text-[black] title">햄찌 List</h1>
       <section className="input-area my-[1vh]">
         <input
+        placeholder="오늘 햄찌가 할 일은 뭐야?"
           type="text"
           onChange={userInput}
           value={inputValue}
           onKeyDown={(e) => keyEnter(e)}
+          className="p-[0.2vw] rounded-[5px] border-[1px]"
         />
         <select
           type="text"
           value={importLevel}
           onChange={(e) => setImportLevel(e.target.value)}
-          className="ms-[0.5vw]"
+          className="ms-[0.2vw] p-[0.2vw] rounded-[5px]"
         >
-          <option value="">중요도</option>
+          <option value="" >중요도</option>
           <option value="high">High</option>
           <option value="medium">Medium</option>
           <option value="low">Low</option>
         </select>
-        <button className="ms-[0.2vw]" onClick={addtask}>
+        <button className="ms-[0.1vw] px-[0.3vw] rounded-[5px]" onClick={addtask}>
           +
         </button>
       </section>

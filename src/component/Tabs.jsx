@@ -21,8 +21,8 @@ const Tabs = ({ setFilterMode, setTaskList, taskList }) => {
 
   return (
     <div>
-      <div className="task-tabs flex border-[1.5px] relative p-[5px] justify-between">
-        <div className="flex">
+      <div className="task-tabs flex border-[2px] relative p-[5px] justify-between rounded-[8px]">
+        <div className="flex items-center">
           <div
             onClick={() => checkMode("All")}
             className={`tab ${
@@ -31,6 +31,7 @@ const Tabs = ({ setFilterMode, setTaskList, taskList }) => {
           >
             All
           </div>
+          <span className="p-[5px]">|</span>
           <div
             onClick={() => checkMode("DONE")}
             className={`tab ${
@@ -39,6 +40,7 @@ const Tabs = ({ setFilterMode, setTaskList, taskList }) => {
           >
             DONE
           </div>
+          <span className="p-[5px]">|</span>
           <div
             onClick={() => checkMode("NDONE")}
             className={`tab ${
@@ -48,7 +50,7 @@ const Tabs = ({ setFilterMode, setTaskList, taskList }) => {
             NDONE
           </div>
         </div>
-        <select onChange={(e)=>sortLevel(e.target.value)}>
+        <select onChange={(e)=>sortLevel(e.target.value)} className="rounded-[8px]">
           <option value="">정렬</option>
           <option value="asc">오름</option>
           <option value="desc">내림</option>

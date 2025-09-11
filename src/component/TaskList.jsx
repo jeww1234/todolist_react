@@ -8,7 +8,7 @@ const TaskList = ({ taskList, toggleComplete, deleteTask}) => {
       {taskList.map((task) => (
         <div
           key={task.id}
-          className={`${task.isComplete ? "bg-[green]" : ""} flex justify-between items-center border border-t-[0px] task-box w-[95%]`}
+          className={`${task.isComplete ? "bg-[green]" : ""} flex justify-between items-center border task-box w-[95%] rounded-[5px]`}
         >
           <span className={`task-text ${task.isComplete ? "line-through text-[lightgray]" : ""} flex items-center`}>
             <span className="text-[gray] text-[0.8rem] me-[1vw] flex items-center">
