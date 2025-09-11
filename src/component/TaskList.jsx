@@ -1,33 +1,25 @@
 import React from "react";
 
-const TaskList = ({ taskList, setTaskList }) => {
-  const toggleComplete = (item) => {
-    const updateList = taskList.map((task) =>
-      task.id == item.id ? { ...task, isComplete: !task.isComplete } : task
-    );
-    setTaskList(updateList);
-  };
-  const deleteTask = (item) => {
-    const updateList = taskList.filter((task) => task.id !== item.id);
-    setTaskList(updateList);
-  };
+const TaskList = ({ taskList, toggleComplete, deleteTask}) => {
+  
 
   return (
-    <div>
+    <div className="flex flex-col items-center">
       {taskList.map((task) => (
         <div
           key={task.id}
-          className="flex p-[0.5vw] justify-between items-center border-b"
+          className={`${task.isComplete ? "bg-[green]" : ""} flex justify-between items-center border border-t-[0px] task-box w-[95%]`}
         >
-          <span className={task.isComplete ? "line-through text-[gray]" : ""}>
+          <span className={`task-text ${task.isComplete ? "line-through text-[lightgray]" : ""}`}>
             {task.text}
           </span>
           <div className="flex items-center">
-            <button className="m-[0.1vw]" onClick={() => toggleComplete(task)}>
-              Check
+            <button className="max-w-[30px] m-[0.1vw] cursor-pointer flex" onClick={() => toggleComplete(task)}>
+              <img className={`${task.isComplete ? "hidden" : ""} max-w-[15px]`} src="/public/check.png" alt="" />
+              <img className={`${task.isComplete ? "" : "hidden"} max-w-[15px]`} src="/public/turn.png" alt="" />
             </button>
-            <button className="m-[0.1vw]" onClick={() => deleteTask(task)}>
-              Delete
+            <button className="max-w-[30px] m-[0.1vw] cursor-pointer flex" onClick={() => deleteTask(task)}>
+              <img className={`max-w-[15px]`} src="/public/휴지통.png" alt="" />
             </button>
           </div>
         </div>

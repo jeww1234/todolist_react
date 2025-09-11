@@ -5,6 +5,7 @@ import Tabs from "./Tabs";
 const AddTask = () => {
   const [taskList, setTaskList] = useState([]);
   const [inputValue, setInputValue] = useState("");
+  const [filterMode, setFilterMode] = useState("All");
 
   const userInput = (e) => {
     setInputValue(e.target.value);
@@ -14,10 +15,10 @@ const AddTask = () => {
   const addtask = () => {
     console.log("add");
     if (inputValue.trim() === "") return;
-  
-  const randomId = () =>{
-    return Math.random().toString(36).substr(2, 16)
-  }
+
+    const randomId = () => {
+      return Math.random().toString(36).substr(2, 16);
+    };
 
     const newTask = {
       id: randomId(),
@@ -28,20 +29,40 @@ const AddTask = () => {
     setInputValue("");
   };
   console.log("task", taskList);
+
+  const getFilteredTasks = () => {
+    if (filterMode === "DONE")
+      return taskList.filter((task) => task.isComplete);
+    if (filterMode === "NDONE")
+      return taskList.filter((task) => !task.isComplete);
+    return taskList;
+  };
+
+  const toggleComplete = (item) => {
+    const updateList = taskList.map((task) =>
+      task.id == item.id ? { ...task, isComplete: !task.isComplete } : task
+    );
+    setTaskList(updateList);
+  };
+  const deleteTask = (item) => {
+    const updateList = taskList.filter((task) => task.id !== item.id);
+    setTaskList(updateList);
+  };
+
   return (
-    <div className="main-container h-[90vh] mx-[auto] max-w-[600px] mt-[40px] p-[1vw]">
-      <h1 className="m-[0px] text-[#CD853F]">햄찌 List</h1>
+    <div className="main-container h-[90vh] mx-[auto] max-w-[600px] p-[1vw]">
+      <h1 className="m-[0px] text-[black] title">햄찌 List</h1>
       <section className="input-area my-[1vh]">
-        <input type="text" onChange={userInput} />
+        <input type="text" onChange={userInput} value={inputValue}/>
         <button className="ms-[0.2vw]" onClick={addtask}>
           +
         </button>
       </section>
 
-      <section className="task-area border">
-        <Tabs />
+      <section className="task-area">
+        <Tabs setFilterMode={setFilterMode} />
         <div>
-          <TaskList taskList={taskList} setTaskList={setTaskList}/>
+          <TaskList taskList={getFilteredTasks()} setTaskList={setTaskList} toggleComplete={toggleComplete} deleteTask={deleteTask}/>
         </div>
       </section>
     </div>
