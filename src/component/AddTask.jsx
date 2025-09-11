@@ -6,6 +6,7 @@ const AddTask = () => {
   const [taskList, setTaskList] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [filterMode, setFilterMode] = useState("All");
+  const [importLevel, setImportLevel] = useState("");
 
   const userInput = (e) => {
     setInputValue(e.target.value);
@@ -14,7 +15,10 @@ const AddTask = () => {
 
   const addtask = () => {
     console.log("add");
-    if (inputValue.trim() === "") return;
+    if (inputValue.trim() === "" || importLevel === "") {
+      alert("할 일과 중요도를 모두 입력해주세요!");
+      return;
+    }
 
     const randomId = () => {
       return Math.random().toString(36).substr(2, 16);
@@ -24,11 +28,18 @@ const AddTask = () => {
       id: randomId(),
       text: inputValue,
       isComplete: false,
+      importLevel: importLevel,
     };
     setTaskList([...taskList, newTask]);
     setInputValue("");
   };
   console.log("task", taskList);
+
+  const keyEnter = (e) => {
+    if (e.key === "Enter") {
+      addtask();
+    }
+  };
 
   const getFilteredTasks = () => {
     if (filterMode === "DONE")
@@ -53,16 +64,37 @@ const AddTask = () => {
     <div className="main-container h-[90vh] mx-[auto] max-w-[600px] p-[1vw]">
       <h1 className="m-[0px] text-[black] title">햄찌 List</h1>
       <section className="input-area my-[1vh]">
-        <input type="text" onChange={userInput} value={inputValue}/>
+        <input
+          type="text"
+          onChange={userInput}
+          value={inputValue}
+          onKeyDown={(e) => keyEnter(e)}
+        />
+        <select
+          type="text"
+          value={importLevel}
+          onChange={(e) => setImportLevel(e.target.value)}
+          className="ms-[0.5vw]"
+        >
+          <option value="">중요도</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
         <button className="ms-[0.2vw]" onClick={addtask}>
           +
         </button>
       </section>
 
       <section className="task-area">
-        <Tabs setFilterMode={setFilterMode} />
+        <Tabs setFilterMode={setFilterMode} taskList={taskList} setTaskList={setTaskList}/>
         <div>
-          <TaskList taskList={getFilteredTasks()} setTaskList={setTaskList} toggleComplete={toggleComplete} deleteTask={deleteTask}/>
+          <TaskList
+            taskList={getFilteredTasks()}
+            setTaskList={setTaskList}
+            toggleComplete={toggleComplete}
+            deleteTask={deleteTask}
+          />
         </div>
       </section>
     </div>

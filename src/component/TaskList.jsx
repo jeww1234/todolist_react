@@ -10,7 +10,12 @@ const TaskList = ({ taskList, toggleComplete, deleteTask}) => {
           key={task.id}
           className={`${task.isComplete ? "bg-[green]" : ""} flex justify-between items-center border border-t-[0px] task-box w-[95%]`}
         >
-          <span className={`task-text ${task.isComplete ? "line-through text-[lightgray]" : ""}`}>
+          <span className={`task-text ${task.isComplete ? "line-through text-[lightgray]" : ""} flex items-center`}>
+            <span className="text-[gray] text-[0.8rem] me-[1vw] flex items-center">
+              {task.importLevel === "high" && "🔥🔥🔥"}
+              {task.importLevel === "medium" && "🔥🔥"}
+              {task.importLevel === "low" && "🔥"}
+            </span>
             {task.text}
           </span>
           <div className="flex items-center">
