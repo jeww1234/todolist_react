@@ -22,7 +22,7 @@ const Tabs = ({ setFilterMode, setTaskList, taskList }) => {
   return (
     <div>
       <div className="task-tabs flex border-[2px] relative p-[5px] justify-between rounded-[8px]">
-        <div className="flex items-center">
+        <div className="flex items-center" style={{fontWeight:"bolder"}}>
           <div
             onClick={() => checkMode("All")}
             className={`tab ${
