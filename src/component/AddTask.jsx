@@ -64,32 +64,40 @@ const AddTask = () => {
     <div className="main-container h-[90vh] mx-[auto] max-w-[550px] p-[1vw]">
       <h1 className="m-[0px] text-[black] title">햄찌 List</h1>
       <section className="input-area my-[1vh]">
+        <select
+          type="text"
+          value={importLevel}
+          onChange={(e) => setImportLevel(e.target.value)}
+          className="me-[0.5vw] p-[0.3vw] rounded-[5px]"
+        >
+          <option value="">중요도</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
         <input
-        placeholder="오늘 햄찌가 할 일은 뭐야?"
+          placeholder="오늘 햄찌가 할 일은 뭐야?"
           type="text"
           onChange={userInput}
           value={inputValue}
           onKeyDown={(e) => keyEnter(e)}
           className="p-[0.3vw] rounded-[5px] border-[1px] w-[60%]"
         />
-        <select
-          type="text"
-          value={importLevel}
-          onChange={(e) => setImportLevel(e.target.value)}
-          className="ms-[0.1vw] p-[0.3vw] rounded-[5px]"
+
+        <button
+          className="ms-[0.1vw] px-[0.8vw] py-[0.3vw] rounded-[5px]"
+          onClick={addtask}
         >
-          <option value="" >중요도</option>
-          <option value="high">High</option>
-          <option value="medium">Medium</option>
-          <option value="low">Low</option>
-        </select>
-        <button className="ms-[0.1vw] px-[0.8vw] py-[0.3vw] rounded-[5px]" onClick={addtask}>
           +
         </button>
       </section>
 
       <section className="task-area">
-        <Tabs setFilterMode={setFilterMode} taskList={taskList} setTaskList={setTaskList}/>
+        <Tabs
+          setFilterMode={setFilterMode}
+          taskList={taskList}
+          setTaskList={setTaskList}
+        />
         <div>
           <TaskList
             taskList={getFilteredTasks()}
